@@ -1,8 +1,9 @@
 import {youtubeLinkValidator, audioCountValidator} from '../../validations/index'
 import {StatesService} from "../../services";
-import {STATE_VALUES, RESPONSES} from "../../constants";
+import {RESPONSES, USER_STATES} from "../../constants";
 import downloadHandler from "../downloadHandler";
 import {OtherCommandInput} from "../../interfaces";
+import {mainMenuKeyboard} from "./start/start.keyboard";
 
 const {invalidCommand} = RESPONSES;
 
@@ -15,13 +16,17 @@ const {invalidCommand} = RESPONSES;
 export default async function ({chatId, bot, text}: OtherCommandInput) {
     const currentState = await StatesService.getStatePropertyByChatId(chatId, 'state');
 
+    console.log('currentState', currentState);
     switch (currentState) {
-        case STATE_VALUES.WAITING_FOR_VIDEO:
+        case USER_STATES.WAITING_FOR_VIDEO:
             await youtubeLinkValidator(text);
             await audioCountValidator(chatId);
             await downloadHandler(text, chatId);
             break;
         default :
-            await bot.sendMessage(chatId, invalidCommand);
+            await bot.sendMessage(chatId, invalidCommand, {
+                parse_mode: 'HTML',
+                reply_markup: mainMenuKeyboard
+            });
     }
 }

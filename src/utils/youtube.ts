@@ -1,28 +1,15 @@
-import type {Ytdl} from '@distube/ytdl-core';
+import { Ytdl } from '@distube/ytdl-core';
 
 let client: Ytdl | undefined;
-let clientPromise: Promise<Ytdl> | undefined;
 
 /**
- * One YouTube session for the process. v5 keeps visitor data and PO tokens on the instance,
- * so later downloads should reuse it.
+ * One YouTube session for the process.
+ * Reuse the same instance for later downloads.
  */
-export async function getYoutubeClient(): Promise<Ytdl> {
-    if (client) {
-        return client;
+export function getYoutubeClient(): Ytdl {
+    if (!client) {
+        client = new Ytdl();
     }
 
-    if (!clientPromise) {
-        clientPromise = import('@distube/ytdl-core')
-            .then(({Ytdl}) => {
-                client = new Ytdl();
-                return client;
-            })
-            .catch((error: unknown) => {
-                clientPromise = undefined;
-                throw error;
-            });
-    }
-
-    return clientPromise;
+    return client;
 }

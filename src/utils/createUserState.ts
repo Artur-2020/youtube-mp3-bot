@@ -1,5 +1,5 @@
 import {StatesService, UsersService} from '../services/index'
-import {STATE_VALUES, STATUSES} from "../constants";
+import {USER_STATES, DOWNLOAD_STATUS} from "../constants";
 import {Message, User} from "node-telegram-bot-api";
 
 /**
@@ -30,8 +30,8 @@ export default async function (message: Message) {
     if (existsState) return;
         const newData = {
             chatId,
-            state: STATE_VALUES.ACTIVE,
-            status: STATUSES.ACTIVE,
+            state: USER_STATES.IDLE,
+            status: DOWNLOAD_STATUS.ACTIVE,
             generatedAudioCount: 0
         };
 

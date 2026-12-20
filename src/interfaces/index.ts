@@ -1,6 +1,6 @@
 import TelegramBot, {Message} from "node-telegram-bot-api";
 import exp from "node:constants";
-import {STATUSES} from "../constants";
+import {DOWNLOAD_STATUS} from "../constants";
 interface DBAttributes {
     id: number;
     createdAt?: Date;
@@ -34,7 +34,8 @@ export interface UserAttributes extends createUserDTO, Omit<DBAttributes, 'id'> 
 export interface UpdateStateStatus {
     bot: TelegramBot;
     chatId: number;
-    status: STATUSES;
+    status: DOWNLOAD_STATUS;
+    messageId?: number | null;
 }
 
 

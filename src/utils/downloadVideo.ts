@@ -1,6 +1,7 @@
 import * as fs from 'fs';
 import {VideoInfo} from "../interfaces";
 import {getYoutubeClient} from "./youtube";
+import {Quality} from "@distube/ytdl-core";
 
 /**
  * Download video from YouTube
@@ -12,8 +13,7 @@ export default async function downloadVideo(videoPath: string, youtubeUrl: strin
     const writeStream = fs.createWriteStream(videoPath);
 
     try {
-        const {Quality} = await import('@distube/ytdl-core');
-        const yt = await getYoutubeClient();
+        const yt = getYoutubeClient();
         const videoInfo = await yt.getInfo(youtubeUrl);
         const {title, lengthSeconds, author} = videoInfo.videoDetails;
         const authorName = author.name;
