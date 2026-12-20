@@ -17,7 +17,7 @@ export default async function ({chatId, bot, text}: OtherCommandInput) {
 
     switch (currentState) {
         case STATE_VALUES.WAITING_FOR_VIDEO:
-            youtubeLinkValidator(text);
+            await youtubeLinkValidator(text);
             await audioCountValidator(chatId);
             await downloadHandler(text, chatId);
             break;
