@@ -3,26 +3,25 @@ import {
     audioHandler,
     otherHandler,
     helpHandler,
-    infoHelper
+    infoHelper,
+    cancelHelper
 } from './commands';
 import {MessageHandlerInput} from "../interfaces";
-import {StatesService} from "../services";
-import {STATE_VALUES} from "../constants";
+import {StatesService, UsersService} from "../services";
+import {USER_STATES} from "../constants";
 
 /**
  * Function for handle messages from the user and check which type of answer to send
  * @param message
  * @param bot
  */
-export async function messageHandler({message, bot}: MessageHandlerInput) {
+export async function messageHandler({message, bot, user}: MessageHandlerInput) {
 
     const {chat: {id: chatId}, text} = message;
-
     const responseText = text?.toLowerCase() || '';
 
     switch (responseText) {
         case '/start':
-            await StatesService.updateState(chatId, {state: STATE_VALUES.ACTIVE});
             await startHandler({chatId, bot})
             break;
 
@@ -31,16 +30,18 @@ export async function messageHandler({message, bot}: MessageHandlerInput) {
             break;
 
         case '/info':
-            await StatesService.updateState(chatId, {state: STATE_VALUES.ACTIVE});
-            await infoHelper({chatId, bot});
+            await infoHelper({chatId, bot, user});
             break;
 
         case '/help':
-            await StatesService.updateState(chatId, {state: STATE_VALUES.ACTIVE});
             await helpHandler({chatId, bot});
             break;
+
+        case '/cancel':
+            await cancelHelper({chatId, bot});
+            break;
         default:
-            await otherHandler({chatId, bot, text: text || ''});
+            await otherHandler({chatId, bot, text: text || '', user});
             break;
     }
 }

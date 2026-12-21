@@ -1,57 +1,110 @@
-import TelegramBot, {Message} from "node-telegram-bot-api";
-import exp from "node:constants";
-import {STATUSES} from "../constants";
+
+import TelegramBot, { Message } from 'node-telegram-bot-api';
+import { DOWNLOAD_STATUS, USER_STATES } from '../constants';
+
+// ========================
+// COMMON DATABASE ATTRIBUTES
+// ========================
+
 interface DBAttributes {
     id: number;
     createdAt?: Date;
     updatedAt?: Date;
 }
-export interface createStateDTO {
-    state: string;
-    chatId: number
-    status: string;
-    generatedAudioCount: number
+
+// ========================
+// STATE
+// ========================
+
+export interface CreateStateDTO {
+    state: USER_STATES;
+    chatId: number;
+    status: DOWNLOAD_STATUS;
+    generatedAudioCount: number;
 }
 
-export interface StateAttributes extends createStateDTO, DBAttributes {}
+export interface StateAttributes extends CreateStateDTO, DBAttributes {}
 
-export interface createUserDTO {
+export interface IState extends StateAttributes {}
+
+// ========================
+// PLAN
+// ========================
+
+export interface PlanAttributes extends DBAttributes {
+    name: string;
+    monthlyLimit: number;
+}
+
+export interface IPlan extends PlanAttributes {}
+
+// ========================
+// USER
+// ========================
+
+export interface CreateUserDTO {
     chatId: number;
     username?: string | null;
     full_name?: string | null;
-    userId: number
+    userId: number;
+    planId?: number | null;
 }
 
-export interface createLogDTO {
+export interface UserAttributes extends CreateUserDTO {
+    createdAt?: Date;
+    updatedAt?: Date;
+}
+
+// User with associations
+export interface IUser extends UserAttributes {
+    plan: IPlan | null;
+    state: IState | null;
+}
+
+// ========================
+// LOG
+// ========================
+
+export interface CreateLogDTO {
     chatId: number;
     message: string;
     type: string;
 }
 
-export interface LogAttributes extends createLogDTO, DBAttributes {}
-export interface UserAttributes extends createUserDTO, Omit<DBAttributes, 'id'> {}
+export interface LogAttributes extends CreateLogDTO, DBAttributes {}
+
+export interface ILog extends LogAttributes {}
+
+// ========================
+// COMMANDS
+// ========================
 
 export interface UpdateStateStatus {
     bot: TelegramBot;
     chatId: number;
-    status: STATUSES;
+    status: DOWNLOAD_STATUS;
+    messageId?: number | null;
 }
-
 
 export interface CommandHandlerInput {
     chatId: number;
     bot: TelegramBot;
+    user?: IUser;
 }
 
 export interface OtherCommandInput extends CommandHandlerInput {
     text: string;
 }
 
-
 export interface MessageHandlerInput {
-    message: Message,
-    bot: TelegramBot
+    message: Message;
+    bot: TelegramBot;
+    user?: IUser;
 }
+
+// ========================
+// FILES / VIDEO
+// ========================
 
 export interface RemoveTemporaryFilesInput {
     audioPath: string;
@@ -61,9 +114,8 @@ export interface RemoveTemporaryFilesInput {
 export interface VideoInfo {
     author: string;
     title: string;
-    duration?: string | number
+    duration?: string | number;
 }
-
 
 export interface SendAudioInput {
     info: VideoInfo;

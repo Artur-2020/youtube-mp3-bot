@@ -1,6 +1,6 @@
 import { DataTypes, Model, Optional } from 'sequelize';
 import { sequelize } from '../db';
-import {StateAttributes, LogAttributes} from '../interfaces';
+import { LogAttributes} from '../interfaces';
 import User from "./user";
 
 

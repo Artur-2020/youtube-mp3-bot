@@ -33,5 +33,7 @@ export async function handleError(chatId: number, error: Error) {
         message: error.message,
         chatId
     });
-    await bot.sendMessage(chatId, text);
+    await bot.sendMessage(chatId, text, {
+        parse_mode: 'HTML'
+    });
 }

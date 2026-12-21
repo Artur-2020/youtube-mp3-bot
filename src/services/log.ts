@@ -1,5 +1,5 @@
 import {LogsRepository } from '../repositories/index';
-import {createLogDTO} from "../interfaces";
+import {CreateLogDTO} from "../interfaces";
 
 class LogsService {
     private repository: LogsRepository;
@@ -13,7 +13,7 @@ class LogsService {
      * @param data
      */
 
-    async LOG(data: createLogDTO) {
+    async LOG(data: CreateLogDTO) {
         return await this.repository.create(data);
     }
 }

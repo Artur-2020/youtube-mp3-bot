@@ -1,5 +1,6 @@
 import {ValidationError} from "../custom_exeptions";
 import {RESPONSES} from "../constants";
+import {parseVideoId} from '@distube/ytdl-core'
 
 const {invalidYoutubeURL} = RESPONSES;
 
@@ -8,7 +9,6 @@ const {invalidYoutubeURL} = RESPONSES;
  * @param text
  */
 export default async function (text: string) {
-    const {parseVideoId} = await import('@distube/ytdl-core');
     if (!parseVideoId(text)) {
         throw new ValidationError(invalidYoutubeURL);
     }

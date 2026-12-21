@@ -2,6 +2,7 @@ import { DataTypes, Model, Optional } from 'sequelize';
 import { sequelize } from '../db';
 import {StateAttributes} from '../interfaces';
 import User from "./user";
+import {DOWNLOAD_STATUS, USER_STATES} from "../constants";
 // Define attributes interface
 
 
@@ -11,10 +12,10 @@ interface StateCreationAttributes extends Optional<StateAttributes, 'id'> {}
 // Define the State model
 export default class State extends Model<StateAttributes, StateCreationAttributes> implements StateAttributes {
     public id!: number;
-    public state!: string;
     public chatId!: number;
     public generatedAudioCount!: number;
-    public status!: string;
+    public state!: USER_STATES;
+    public status!: DOWNLOAD_STATUS;
     public readonly createdAt!: Date;
     public readonly updatedAt!: Date;
 }
