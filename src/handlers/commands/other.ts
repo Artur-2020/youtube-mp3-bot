@@ -12,15 +12,15 @@ const {invalidCommand} = RESPONSES;
  * @param chatId
  * @param bot
  * @param text
+ * @param user
  */
-export default async function ({chatId, bot, text}: OtherCommandInput) {
+export default async function ({chatId, bot, text, user}: OtherCommandInput) {
     const currentState = await StatesService.getStatePropertyByChatId(chatId, 'state');
 
-    console.log('currentState', currentState);
     switch (currentState) {
         case USER_STATES.WAITING_FOR_VIDEO:
             await youtubeLinkValidator(text);
-            await audioCountValidator(chatId);
+            await audioCountValidator(chatId, user);
             await downloadHandler(text, chatId);
             break;
         default :

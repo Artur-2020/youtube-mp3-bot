@@ -1,11 +1,11 @@
 import {LogsService} from '../services';
-import {createLogDTO} from "../interfaces";
+import {CreateLogDTO} from "../interfaces";
 
 /**
  * Function for create beautiful log
  * @param data
  */
-export default function LOG(data: createLogDTO) {
+export default function LOG(data: CreateLogDTO) {
     LogsService.LOG(data);
 
 }

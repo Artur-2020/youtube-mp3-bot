@@ -1,46 +1,47 @@
-    import {
-        startHandler,
-        audioHandler,
-        otherHandler,
-        helpHandler,
-        infoHelper
-    } from './commands';
-    import {MessageHandlerInput} from "../interfaces";
-    import {StatesService} from "../services";
-    import {DOWNLOAD_STATUS} from "../constants";
+import {
+    startHandler,
+    audioHandler,
+    otherHandler,
+    helpHandler,
+    infoHelper,
+    cancelHelper
+} from './commands';
+import {MessageHandlerInput} from "../interfaces";
+import {StatesService, UsersService} from "../services";
+import {USER_STATES} from "../constants";
 
-    /**
-     * Function for handle messages from the user and check which type of answer to send
-     * @param message
-     * @param bot
-     */
-    export async function messageHandler({message, bot}: MessageHandlerInput) {
+/**
+ * Function for handle messages from the user and check which type of answer to send
+ * @param message
+ * @param bot
+ */
+export async function messageHandler({message, bot, user}: MessageHandlerInput) {
 
-        const {chat: {id: chatId}, text} = message;
+    const {chat: {id: chatId}, text} = message;
+    const responseText = text?.toLowerCase() || '';
 
-        const responseText = text?.toLowerCase() || '';
+    switch (responseText) {
+        case '/start':
+            await startHandler({chatId, bot})
+            break;
 
-        switch (responseText) {
-            case '/start':
-                await StatesService.updateState(chatId, {state: DOWNLOAD_STATUS.ACTIVE});
-                await startHandler({chatId, bot})
-                break;
+        case '/audio':
+            await audioHandler({chatId, bot});
+            break;
 
-            case '/audio':
-                await audioHandler({chatId, bot});
-                break;
+        case '/info':
+            await infoHelper({chatId, bot, user});
+            break;
 
-            case '/info':
-                await StatesService.updateState(chatId, {state: DOWNLOAD_STATUS.ACTIVE});
-                await infoHelper({chatId, bot});
-                break;
+        case '/help':
+            await helpHandler({chatId, bot});
+            break;
 
-            case '/help':
-                await StatesService.updateState(chatId, {state: DOWNLOAD_STATUS.ACTIVE});
-                await helpHandler({chatId, bot});
-                break;
-            default:
-                await otherHandler({chatId, bot, text: text || ''});
-                break;
-        }
+        case '/cancel':
+            await cancelHelper({chatId, bot});
+            break;
+        default:
+            await otherHandler({chatId, bot, text: text || '', user});
+            break;
     }
+}

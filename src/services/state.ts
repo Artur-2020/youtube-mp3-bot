@@ -1,5 +1,6 @@
+
 import { StatesRepository } from '../repositories/index';
-import {createStateDTO} from "../interfaces";
+import { CreateStateDTO } from '../interfaces';
 
 class StateService {
     private repository: StatesRepository;
@@ -13,8 +14,8 @@ class StateService {
      * @param data
      */
 
-    async createState(data: createStateDTO) {
-        return await this.repository.create(data);
+    async createState(data: CreateStateDTO) {
+        return this.repository.create(data);
     }
 
     /**
@@ -22,7 +23,7 @@ class StateService {
      * @param chatId
      */
     async getStateByChatId(chatId: number) {
-        return await this.repository.getStateByChatId(chatId);
+        return this.repository.getStateByChatId(chatId);
     }
 
     /**
@@ -30,8 +31,8 @@ class StateService {
      * @param id
      * @param data
      */
-    async updateState(id: number, data: Partial<createStateDTO>) {
-        return await this.repository.update({chatId: id}, data);
+    async updateState(id: number, data: Partial<CreateStateDTO>) {
+        return this.repository.update({ chatId: id }, data);
     }
 
     /**
@@ -39,11 +40,15 @@ class StateService {
      * @param chatId
      * @param property
      */
-    async getStatePropertyByChatId(chatId: number, property: keyof createStateDTO) {
+    async getStatePropertyByChatId(
+        chatId: number,
+        property: Extract<keyof CreateStateDTO, string>
+    ) {
         const state = await this.repository.getStateByChatId(chatId, [property]);
-        if (!state) return null;
-        return state[property];
 
+        if (!state) return null;
+
+        return state.get(property);
     }
 
     /**
@@ -51,7 +56,7 @@ class StateService {
      * @param id
      */
     async incrementGeneratedVideoCount(id: number) {
-        return await this.repository.incrementGeneratedVideoCount(id);
+        return this.repository.incrementGeneratedVideoCount(id);
     }
 }
 

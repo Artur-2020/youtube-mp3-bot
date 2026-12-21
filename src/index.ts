@@ -4,7 +4,7 @@ import {Message} from "node-telegram-bot-api";
 import {handleError} from './handlers/errorHandler';
 import {ValidationError} from "./custom_exeptions";
 import {initializeDatabase} from './db';
-import createUserState from "./utils/createUserState";
+import {UsersService} from "./services";
 import { callbackHandler } from './handlers/callbackHandler';
 
 async function main() {
@@ -23,9 +23,8 @@ async function main() {
         const chatId = msg.chat.id;
 
         try {
-            console.log('sakjska')
-            await createUserState(msg);
-            await messageHandler({message: msg, bot});
+            const user = await UsersService.createUser(msg);
+            await messageHandler({message: msg, bot, user});
 
 
             //@ts-ignore

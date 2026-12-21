@@ -16,6 +16,10 @@ export const mainMenuKeyboard: TelegramBot.InlineKeyboardMarkup = {
             {
                 text: '❓ Help',
                 callback_data: 'menu:help'
+            },
+            {
+                "text": '❌ Cancel',
+                "callback_data": "menu:cancel"
             }
         ]
     ]

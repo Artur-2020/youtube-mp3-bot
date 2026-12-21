@@ -1,4 +1,4 @@
-import { createStateDTO, UpdateStateStatus } from "../interfaces";
+import { CreateStateDTO, UpdateStateStatus } from "../interfaces";
 import { STATUS_TEXTS } from "../constants";
 import { StatesService } from "../services";
 
@@ -11,7 +11,7 @@ export default async function ({
 
     const statusText = STATUS_TEXTS[status];
 
-    const dataForUpdate: Partial<createStateDTO> = {
+    const dataForUpdate: Partial<CreateStateDTO> = {
         status
     };
 

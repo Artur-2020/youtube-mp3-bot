@@ -4,7 +4,8 @@ export const BOT_COMMANDS = [
     {command: '/start', description: 'Welcome'},
     {command: '/audio', description: 'Get audio of the video from youtube'},
     {command: '/info', description: 'Get info about generated audio'},
-    {command: '/help', description: 'Get Help'}
+    {command: '/help', description: 'Get Help'},
+    {command: '/cancel', description: `Cancel the current operation`},
 ];
 
 const commandList = BOT_COMMANDS.map(command => command.command).join(', ');
@@ -21,7 +22,9 @@ export enum DOWNLOAD_STATUS {
     CONVERTING = 'converting',
     SENDING = 'sending',
     FINISHED = 'finished',
-    FAILED = 'failed'
+    FAILED = 'failed',
+    STOPPED = 'stopped',
+    CANCELED = 'canceled',
 }
 
 export const STATUS_TEXTS: Partial<Record<DOWNLOAD_STATUS, string>> = {
@@ -54,9 +57,10 @@ Convert YouTube videos into audio files quickly and easily.
 
 Choose an option below to get started.
 `,
-    info: `✅ You have already generated ** {count} audio files**.\n\n` +
-        `Max free limit is ${config.freeVideoCount}`,
-
+    info: `📊 **Your Account Information**\n\n` +
+        `💎 Plan: **{plan}**\n` +
+        `🎵 Audio files generated: **{count} / {limit}**\n\n` +
+        `You have used **{percentage}%** of your monthly audio limit.`,
     help: `📌 **Help Menu**\n\n` +
         `If you need assistance or have any questions, feel free to reach out to our admin directly:\n` +
         `[Contact Admin](https://t.me/Art_Sahakyan)\n\n` +
@@ -64,11 +68,14 @@ Choose an option below to get started.
         `${commandList} \n` +
         `We're here to help! 😊`,
     audio: 'Please send a YouTube link, and I will convert it to audio.',
+    cancel:
+        '❌ <b>Operation cancelled.</b>\n\n' +
+        'You can start a new download anytime using /audio. 🎵',
 };
 export const RESPONSES = {
     alreadyMaxCount:
         `🎉 <b>You've reached your free download limit!</b>\n\n` +
-        `You've generated <b>${config.freeVideoCount}</b> audio files.\n\n` +
+        `You've generated <b>{count}</b> audio files.\n\n` +
         `Thank you for using our bot! If you need assistance, contact us using /help. 😊`,
 
     somethingWentWrong:
@@ -96,3 +103,4 @@ export const RESPONSES = {
         `🏠 /start — Open the main menu\n\n` +
         `Or simply use the buttons below! 😊`
 };
+
