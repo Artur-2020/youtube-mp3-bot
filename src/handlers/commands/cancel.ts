@@ -9,5 +9,5 @@ import {StatesService} from "../../services";
  */
 export default async function ({chatId, bot}: CommandHandlerInput) {
     await StatesService.updateState(chatId, {state: USER_STATES.IDLE, status: DOWNLOAD_STATUS.CANCELED});
-    await bot.sendMessage(chatId, COMMANDS_RESPONSES.help);
+    await bot.sendMessage(chatId, COMMANDS_RESPONSES.cancel);
 }
