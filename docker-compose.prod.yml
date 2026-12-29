@@ -1,4 +1,3 @@
-version: '3.8'
 
 services:
   bot:
@@ -9,11 +8,10 @@ services:
     env_file:
       - .env
     depends_on:
-      - bot_db
+      bot_db:
+        condition: service_healthy
     networks:
       - bot-network
-    volumes:
-      - .:/app
     restart: unless-stopped
 
   bot_db:
@@ -21,19 +19,25 @@ services:
     container_name: telegram-bot-db
     env_file:
       - .env
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
     volumes:
       - db-data:/var/lib/postgresql/data
-    ports:
-      - "${DB_LOCAL_PORT}:5432"
-
-    environment:
-      - POSTGRES_USER=${DB_USER}
-      - POSTGRES_PASSWORD=${DB_PASSWORD}
-      - POSTGRES_DB=${DB_NAME}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
     networks:
       - bot-network
+    restart: unless-stopped
+
 networks:
   bot-network:
-    external: false
+    driver: bridge
+
 volumes:
   db-data:

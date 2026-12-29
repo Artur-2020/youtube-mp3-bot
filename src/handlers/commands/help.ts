@@ -10,6 +10,6 @@ import {StatesService} from "../../services";
  */
 export default async function ({chatId, bot}: CommandHandlerInput) {
     await StatesService.updateState(chatId, {state: USER_STATES.IDLE});
-    await bot.sendMessage(chatId, COMMANDS_RESPONSES.help);
+    await bot.sendMessage(chatId, COMMANDS_RESPONSES.help, { parse_mode: 'Markdown', disable_web_page_preview: true });
 
 }
